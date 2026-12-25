@@ -146,7 +146,7 @@ final class Prompt {
         sheet(ui, root, col);
     }
 
-    /** One exercise, shown over the home screen after leaving the app. */
+    /** One exercise, shown over the home screen when Google Health isn't installed. */
     void move(String first, final Actions a) {
         Ui ui = new Ui(c, false);
         final Runnable close = new Runnable() {

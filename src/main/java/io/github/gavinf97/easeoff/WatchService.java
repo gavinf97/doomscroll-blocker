@@ -215,13 +215,17 @@ public final class WatchService extends AccessibilityService
         if (i == null) {
             i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + Store.KINDLE));
         }
+        launch(i);
+    }
+
+    private void launch(Intent i) {
         final Intent open = i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         handler.postDelayed(new Runnable() {
             public void run() {
                 try {
                     startActivity(open);
                 } catch (ActivityNotFoundException x) {
-                    // No Kindle and no Play Store: the home screen will do.
+                    // Nothing can open it: the home screen will do.
                 }
             }
         }, 350);
@@ -231,6 +235,11 @@ public final class WatchService extends AccessibilityService
     public void move(final String move) {
         walkAway();
         performGlobalAction(GLOBAL_ACTION_HOME);
+        Intent health = getPackageManager().getLaunchIntentForPackage(Store.HEALTH);
+        if (health != null) {
+            launch(health);
+            return;
+        }
         handler.postDelayed(new Runnable() {
             public void run() {
                 if (front == null) prompt.move(move, WatchService.this);

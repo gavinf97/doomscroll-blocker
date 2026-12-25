@@ -23,7 +23,7 @@ jobs:
           ANDROID_JAR: /usr/share/java/com.android.android-23.jar
         run: |
           ./build.sh
-          for a in "com.instagram.android Instagram" "com.facebook.katana Facebook" "com.amazon.kindle Kindle" "com.google.android.youtube YouTube" "com.android.chrome Chrome"; do test/stub.sh $a; done
+          for a in "com.instagram.android Instagram" "com.facebook.katana Facebook" "com.amazon.kindle Kindle" "com.fitbit.FitbitMobile Health" "com.google.android.youtube YouTube" "com.android.chrome Chrome"; do test/stub.sh $a; done
       - name: Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:

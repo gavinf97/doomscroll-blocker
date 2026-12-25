@@ -10,7 +10,7 @@ A small Android app that gets you off doomscrolling apps.
 | Instagram, Facebook | 10-second "Do I have to?" pause | Prompt at 3 minutes, then every minute |
 | Any app you add | 10-second pause | Prompt at 3 minutes, then every minute |
 
-You can change the pause and the time limit for each app. Every pop-up has a joke picked for that app, plus two ways out: open Kindle, or do a short exercise (24 to pick from, some with weights).
+You can change the pause and the time limit for each app. Every pop-up has a joke picked for that app, plus two ways out: open Kindle, or exercise. Each pop-up suggests one of 24 short indoor moves, some with weights, and the Exercise button opens Google Health (the old Fitbit app).
 
 ## Install on a Samsung phone
 

@@ -96,6 +96,7 @@ public final class PickerActivity extends Activity {
         Set<String> skip = new HashSet<>();
         skip.add(getPackageName());
         skip.add(Store.KINDLE);
+        skip.add(Store.HEALTH);
         skip.add("com.android.settings");
         TelecomManager t = (TelecomManager) getSystemService(Context.TELECOM_SERVICE);
         if (t != null && t.getDefaultDialerPackage() != null) skip.add(t.getDefaultDialerPackage());

@@ -19,6 +19,8 @@ final class Store {
     static final String YOUTUBE = "com.google.android.youtube";
     static final String INSTAGRAM = "com.instagram.android";
     static final String FACEBOOK = "com.facebook.katana";
+    /** Google Health: the Fitbit app was renamed in 2026 and kept its package name. */
+    static final String HEALTH = "com.fitbit.FitbitMobile";
     static final String KINDLE = "com.amazon.kindle";
 
     private static Store instance;
