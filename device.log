@@ -1,0 +1,109 @@
+package:com.google.android.apps.youtube.music
+package:com.android.chrome
+package:com.google.android.youtube
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 2710 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 5207 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 2467 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 1643 ms
+01-setup: io.github.gavinf97.easeoff/.MainActivity
+02-pause: com.instagram.android/stub.Stub
+FAIL pause shows on Instagram (got '0', wanted 'yes')
+FAIL can't skip the wait (got '0', wanted 'yes')
+03-pause-done: com.instagram.android/stub.Stub
+04-kindle: com.instagram.android/stub.Stub
+FAIL Kindle opens (got 'com.instagram.android', wanted 'com.amazon.kindle')
+PASS pop-up gone
+05-facebook: com.facebook.katana/stub.Stub
+PASS Back leaves Facebook
+PASS pop-up gone after Back
+PASS Yes lets you in
+PASS no prompt before 3 min
+06-instagram-3min: com.instagram.android/stub.Stub
+FAIL prompt at 3 min (got '0', wanted 'yes')
+PASS one more minute
+07-again: com.instagram.android/stub.Stub
+FAIL prompt a minute later (got '0', wanted 'yes')
+FAIL Close goes home (got '1-0', wanted '0-0')
+07b-exercise: com.instagram.android/stub.Stub
+FAIL exercise card over home (got '1-0', wanted '0-yes')
+PASS exercise card closes
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 132 ms
+FAIL Exercise opens Google Health (got 'com.instagram.android-0', wanted 'com.fitbit.FitbitMobile-0')
+Night mode: yes
+PASS YouTube opens freely
+08-youtube-5min: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+FAIL YouTube prompt at 5 min (got '0', wanted 'yes')
+09-chrome: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+PASS Chrome opens freely
+10-chrome-5min: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+FAIL Chrome prompt at 5 min (got '0', wanted 'yes')
+11-home-dark: io.github.gavinf97.easeoff/.MainActivity
+Night mode: no
+12-home-light: io.github.gavinf97.easeoff/.MainActivity
+13-home-bottom: io.github.gavinf97.easeoff/.MainActivity
+12-25 20:14:04.426  2592  2592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:14:04.453  2592  2592 I AndroidRuntime: Using default boot image
+12-25 20:14:04.453  2592  2592 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:14:04.791  2592  2592 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:14:06.112  2592  2592 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:14:16.543  2950  2950 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:14:16.563  2950  2950 I AndroidRuntime: Using default boot image
+12-25 20:14:16.563  2950  2950 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:14:16.892  2950  2950 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:14:17.254  2950  2950 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:14:38.054  3998  3998 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:14:38.090  3998  3998 I AndroidRuntime: Using default boot image
+12-25 20:14:38.090  3998  3998 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:14:38.375  3998  3998 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:14:38.627  3998  3998 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:14:44.634  4109  4109 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:14:44.640  4109  4109 I AndroidRuntime: Using default boot image
+12-25 20:14:44.640  4109  4109 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:14:44.734  4109  4109 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:14:44.793  4109  4109 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:19:09.753  4636  4636 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:19:09.758  4636  4636 I AndroidRuntime: Using default boot image
+12-25 20:19:09.758  4636  4636 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:19:09.865  4636  4636 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:19:09.887  4636  4636 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:19:18.869  4694  4694 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:19:18.876  4694  4694 I AndroidRuntime: Using default boot image
+12-25 20:19:18.880  4694  4694 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:19:19.024  4694  4694 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:19:19.072  4694  4694 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:19:30.334  4777  4777 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:19:30.339  4777  4777 I AndroidRuntime: Using default boot image
+12-25 20:19:30.339  4777  4777 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:19:30.520  4777  4777 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:19:30.563  4777  4777 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:24:38.156  5157  5157 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:24:38.166  5157  5157 I AndroidRuntime: Using default boot image
+12-25 20:24:38.166  5157  5157 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:24:38.288  5157  5157 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:24:38.317  5157  5157 I AndroidRuntime: VM exiting with result code 0.
+12-25 20:29:45.550  5825  5825 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 20:29:45.564  5825  5825 I AndroidRuntime: Using default boot image
+12-25 20:29:45.564  5825  5825 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:29:46.025  5825  5825 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:29:46.287  5825  5825 I AndroidRuntime: VM exiting with result code 0.
+PASS no crashes
