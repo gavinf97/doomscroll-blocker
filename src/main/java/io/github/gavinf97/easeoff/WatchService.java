@@ -144,7 +144,8 @@ public final class WatchService extends AccessibilityService
     @Override
     public void showPause(SessionEngine.Rule r) {
         hush();
-        prompt.pause(r, store.today("opens." + r.pkg), joke(r, true, 0), Jokes.read(store), this);
+        prompt.pause(r, store.today("opens." + r.pkg), joke(r, true, 0),
+                Jokes.read(store), Moves.next(store), this);
     }
 
     @Override
@@ -152,7 +153,8 @@ public final class WatchService extends AccessibilityService
         hush();
         Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         if (v != null) v.vibrate(60);
-        prompt.remind(r, minutes, count, joke(r, false, minutes), Jokes.read(store), this);
+        prompt.remind(r, minutes, count, joke(r, false, minutes),
+                Jokes.read(store), Moves.next(store), this);
     }
 
     private String joke(SessionEngine.Rule r, boolean opening, int minutes) {
@@ -223,6 +225,22 @@ public final class WatchService extends AccessibilityService
                 }
             }
         }, 350);
+    }
+
+    @Override
+    public void move(final String move) {
+        walkAway();
+        performGlobalAction(GLOBAL_ACTION_HOME);
+        handler.postDelayed(new Runnable() {
+            public void run() {
+                if (front == null) prompt.move(move, WatchService.this);
+            }
+        }, 450);
+    }
+
+    @Override
+    public String anotherMove() {
+        return Moves.next(store);
     }
 
     private void walkAway() {

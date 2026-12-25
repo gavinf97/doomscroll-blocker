@@ -219,7 +219,7 @@ final class Jokes {
         return deal(s, "read", READ);
     }
 
-    private static String deal(Store s, String key, String[] lines) {
+    static String deal(Store s, String key, String[] lines) {
         String left = s.text("deck." + key);
         List<Integer> deck = new ArrayList<>();
         for (String n : left.split(",")) {

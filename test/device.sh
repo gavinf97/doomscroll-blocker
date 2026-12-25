@@ -22,7 +22,7 @@ sleep 2; adb shell input keyevent HOME; sleep 2
 open com.instagram.android; sleep 3; shot 02-pause; check "pause shows on Instagram" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
 adb shell input tap 540 2214; sleep 1; check "can't skip the wait" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
 sleep 9; shot 03-pause-done
-adb shell input tap 540 1888; sleep 3; shot 04-kindle; check "Kindle opens" "$(front | cut -d/ -f1)" com.amazon.kindle
+adb shell input tap 300 1888; sleep 3; shot 04-kindle; check "Kindle opens" "$(front | cut -d/ -f1)" com.amazon.kindle
 check "pop-up gone" "$(overlay)" 0
 adb shell input keyevent HOME; sleep 2
 open com.facebook.katana; sleep 3; shot 05-facebook; adb shell input keyevent BACK; sleep 2
@@ -33,6 +33,9 @@ sleep 14; shot 06-instagram-3min; check "prompt at 3 min" "$(overlay | sed 's/[1
 adb shell input tap 540 2187; sleep 2; check "one more minute" "$(overlay)" 0
 sleep 62; shot 07-again; check "prompt a minute later" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
 adb shell input tap 540 1867; sleep 2; check "Close goes home" "$(front | grep -c instagram)-$(overlay)" 0-0
+open com.instagram.android; sleep 3; adb shell input tap 800 1888; sleep 3; shot 07b-exercise
+check "exercise card over home" "$(front | grep -c instagram)-$(overlay | sed 's/[1-9][0-9]*/yes/')" 0-yes
+adb shell input keyevent BACK; sleep 2; check "exercise card closes" "$(overlay)" 0
 adb shell cmd uimode night yes; sleep 2
 open com.google.android.youtube; sleep 5; check "YouTube opens freely" "$(overlay)" 0
 sleep 300; shot 08-youtube-5min; check "YouTube prompt at 5 min" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes

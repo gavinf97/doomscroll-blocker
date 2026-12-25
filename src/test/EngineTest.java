@@ -60,6 +60,7 @@ public final class EngineTest implements SessionEngine.Host {
                 if (Jokes.fill(s, "App", 1, 2027).contains("{")) throw new AssertionError(s);
             }
         }
+        for (String m : Moves.ALL) if (Moves.name(m).isEmpty() || Moves.how(m).isEmpty()) throw new AssertionError(m);
         System.out.println("ok  jokes fill in cleanly");
     }
 }

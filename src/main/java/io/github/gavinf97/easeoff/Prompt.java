@@ -27,6 +27,8 @@ final class Prompt {
     interface Actions {
         void leave();
         void read();
+        void move(String move);
+        String anotherMove();
         void carryOn();
     }
 
@@ -40,9 +42,9 @@ final class Prompt {
         wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
     }
 
-    void pause(SessionEngine.Rule r, long opens, String joke, String read, final Actions a) {
+    void pause(SessionEngine.Rule r, long opens, String joke, String read, String move, final Actions a) {
         final Ui ui = new Ui(c, true);
-        Root root = new Root(c, a);
+        Root root = new Root(c, leave(a));
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{0xFF17382D, 0xFF0B1210}));
 
@@ -69,12 +71,10 @@ final class Prompt {
 
         col.addView(new View(c), ui.lp(-1, ui.dp(12), 1, 0));
 
-        TextView rd = ui.text(read, 14, ui.soft, false);
+        TextView rd = ui.text("Or do " + ideas(read, move), 14, ui.soft, false);
         rd.setGravity(Gravity.CENTER);
         col.addView(rd, ui.wide(24));
-        col.addView(ui.button("Read on Kindle instead", ui.accent, ui.onAccent, new View.OnClickListener() {
-            public void onClick(View v) { a.read(); }
-        }), ui.wide(12));
+        col.addView(instead(ui, ui.accent, ui.onAccent, move, a), ui.wide(12));
         col.addView(ui.button("No, take me out", ui.tint, ui.ink, new View.OnClickListener() {
             public void onClick(View v) { a.leave(); }
         }), ui.wide(10));
@@ -109,9 +109,9 @@ final class Prompt {
         });
     }
 
-    void remind(SessionEngine.Rule r, int minutes, int count, String joke, String read, final Actions a) {
+    void remind(SessionEngine.Rule r, int minutes, int count, String joke, String read, String move, final Actions a) {
         Ui ui = new Ui(c, false);
-        Root root = new Root(c, a);
+        Root root = new Root(c, leave(a));
         root.setBackgroundColor(0xB3000000);
 
         LinearLayout col = ui.box(true);
@@ -133,18 +133,68 @@ final class Prompt {
         String[] titles = {"Time to get off", "Still here?", "Okay, off. Now.", "Seriously. Off."};
         col.addView(ui.text(titles[Math.min(count, titles.length) - 1], 28, ui.ink, true), ui.wide(18));
         col.addView(ui.text(joke, 18, ui.ink, false), ui.wide(8));
-        col.addView(ui.text(read, 14, ui.soft, false), ui.wide(16));
+        col.addView(ui.text("Do " + ideas(read, move), 14, ui.soft, false), ui.wide(16));
 
         col.addView(ui.button("Close " + r.name, ui.accent, ui.onAccent, new View.OnClickListener() {
             public void onClick(View v) { a.leave(); }
         }), ui.wide(20));
-        col.addView(ui.button("Read on Kindle instead", ui.tint, ui.ink, new View.OnClickListener() {
-            public void onClick(View v) { a.read(); }
-        }), ui.wide(10));
+        col.addView(instead(ui, ui.tint, ui.ink, move, a), ui.wide(10));
         col.addView(ui.button("1 more minute", 0x00000000, ui.soft, new View.OnClickListener() {
             public void onClick(View v) { a.carryOn(); }
         }), ui.wide(4));
 
+        sheet(ui, root, col);
+    }
+
+    /** One exercise, shown over the home screen after leaving the app. */
+    void move(String first, final Actions a) {
+        Ui ui = new Ui(c, false);
+        final Runnable close = new Runnable() {
+            public void run() { hide(); }
+        };
+        Root root = new Root(c, close);
+        root.setBackgroundColor(0xB3000000);
+        LinearLayout col = ui.box(true);
+        col.setBackground(ui.round(ui.card, 32));
+        col.setPadding(ui.dp(24), ui.dp(24), ui.dp(24), ui.dp(18));
+        col.addView(ui.text("Move instead", 15, ui.accent, true));
+        final TextView name = ui.text(Moves.name(first), 28, ui.ink, true);
+        final TextView how = ui.text(Moves.how(first), 18, ui.ink, false);
+        col.addView(name, ui.wide(12));
+        col.addView(how, ui.wide(8));
+        col.addView(ui.button("Done", ui.accent, ui.onAccent, new View.OnClickListener() {
+            public void onClick(View v) { close.run(); }
+        }), ui.wide(24));
+        col.addView(ui.button("Give me a different one", ui.tint, ui.ink, new View.OnClickListener() {
+            public void onClick(View v) {
+                String m = a.anotherMove();
+                name.setText(Moves.name(m));
+                how.setText(Moves.how(m));
+            }
+        }), ui.wide(10));
+        sheet(ui, root, col);
+    }
+
+    private static String ideas(String read, String move) {
+        String n = Moves.name(move);
+        n = Character.isDigit(n.charAt(0)) ? n : n.substring(0, 1).toLowerCase() + n.substring(1);
+        return "this instead: " + n + ".\n" + read;
+    }
+
+    private LinearLayout instead(Ui ui, int fill, int color, final String move, final Actions a) {
+        LinearLayout row = ui.box(false);
+        row.addView(ui.button("Read Kindle", fill, color, new View.OnClickListener() {
+            public void onClick(View v) { a.read(); }
+        }), new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams right = new LinearLayout.LayoutParams(0, -2, 1);
+        right.leftMargin = ui.dp(10);
+        row.addView(ui.button("Exercise", fill, color, new View.OnClickListener() {
+            public void onClick(View v) { a.move(move); }
+        }), right);
+        return row;
+    }
+
+    private void sheet(Ui ui, Root root, View col) {
         ScrollView sv = new ScrollView(c);
         sv.addView(col);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
@@ -156,6 +206,12 @@ final class Prompt {
         show(root);
         sv.setTranslationY(ui.dp(60));
         sv.animate().translationY(0).setDuration(260).start();
+    }
+
+    private static Runnable leave(final Actions a) {
+        return new Runnable() {
+            public void run() { a.leave(); }
+        };
     }
 
     private void show(View v) {
@@ -208,13 +264,13 @@ final class Prompt {
         if (v.isAttachedToWindow()) wm.removeViewImmediate(v);
     }
 
-    /** Fills the screen, swallows touches, and treats Back as "leave". */
+    /** Fills the screen, swallows touches, and runs an action on Back. */
     private static final class Root extends FrameLayout {
-        private final Actions actions;
+        private final Runnable back;
 
-        Root(Context c, Actions a) {
+        Root(Context c, Runnable back) {
             super(c);
-            actions = a;
+            this.back = back;
             setClickable(true);
             setFocusableInTouchMode(true);
             setSystemUiVisibility(SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -224,7 +280,7 @@ final class Prompt {
         @Override
         public boolean dispatchKeyEvent(KeyEvent e) {
             if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
-                if (e.getAction() == KeyEvent.ACTION_UP) actions.leave();
+                if (e.getAction() == KeyEvent.ACTION_UP) back.run();
                 return true;
             }
             return super.dispatchKeyEvent(e);
