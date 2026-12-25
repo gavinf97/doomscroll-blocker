@@ -8,6 +8,10 @@ permissions:
   contents: write
 jobs:
   test:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [quick, full]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -32,11 +36,11 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: false
-          script: bash -c "set -o pipefail; test/device.sh 2>&1 | tee out/device.log"
+          script: bash -c "set -o pipefail; test/device.sh ${{ matrix.mode }} 2>&1 | tee out/device.log"
       - name: Publish screenshots
         if: always()
         run: |
           mkdir -p out/shots && cp out/device.log out/shots/ || true
-          cd out/shots && git init -q -b ci-screens && git add -A
+          cd out/shots && git init -q -b ci-${{ matrix.mode }} && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots for $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-screens
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-${{ matrix.mode }}

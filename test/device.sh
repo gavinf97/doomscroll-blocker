@@ -27,19 +27,23 @@ check "pop-up gone" "$(overlay)" 0
 adb shell input keyevent HOME; sleep 2
 open com.facebook.katana; sleep 3; shot 05-facebook; adb shell input keyevent BACK; sleep 2
 check "Back leaves Facebook" "$(front | grep -c katana)" 0; check "pop-up gone after Back" "$(overlay)" 0
-open com.instagram.android; sleep 12; adb shell input tap 540 2214; sleep 2; check "Yes lets you in" "$(front | cut -d/ -f1)-$(overlay)" com.instagram.android-0
-sleep 170; check "no prompt before 3 min" "$(overlay)" 0
-sleep 14; shot 06-instagram-3min; check "prompt at 3 min" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
-adb shell input tap 540 2187; sleep 2; check "one more minute" "$(overlay)" 0
-sleep 62; shot 07-again; check "prompt a minute later" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
-adb shell input tap 540 1867; sleep 2; check "Close goes home" "$(front | grep -c instagram)-$(overlay)" 0-0
-open com.instagram.android; sleep 3; adb shell input tap 800 1888; sleep 3; shot 07b-exercise
+open com.instagram.android; sleep 3; adb shell input tap 800 1888; sleep 3; shot 05b-exercise
 check "exercise card over home" "$(front | grep -c instagram)-$(overlay | sed 's/[1-9][0-9]*/yes/')" 0-yes
 adb shell input keyevent BACK; sleep 2; check "exercise card closes" "$(overlay)" 0
 adb install -r out/stub-com.fitbit.FitbitMobile.apk
 open com.instagram.android; sleep 3; adb shell input tap 800 1888; sleep 3
 check "Exercise opens Google Health" "$(front | cut -d/ -f1)-$(overlay)" com.fitbit.FitbitMobile-0
 adb shell input keyevent HOME; sleep 2
+open $ME; sleep 3; adb shell input swipe 540 1900 540 300 200; sleep 2; adb shell input tap 540 2030; sleep 3; shot 05c-picker
+adb shell input tap 540 1000; sleep 3; adb shell input swipe 540 1900 540 300 200; sleep 2; shot 05d-added
+if [ "${1:-full}" = full ]; then
+sleep 31
+open com.instagram.android; sleep 14; adb shell input tap 540 2214; sleep 2; check "Yes lets you in" "$(front | cut -d/ -f1)-$(overlay)" com.instagram.android-0
+sleep 170; check "no prompt before 3 min" "$(overlay)" 0
+sleep 14; shot 06-instagram-3min; check "prompt at 3 min" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
+adb shell input tap 540 2187; sleep 2; check "one more minute" "$(overlay)" 0
+sleep 62; shot 07-again; check "prompt a minute later" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
+adb shell input tap 540 1867; sleep 2; check "Close goes home" "$(front | grep -c instagram)-$(overlay)" 0-0
 adb shell cmd uimode night yes; sleep 2
 open com.google.android.youtube; sleep 5; check "YouTube opens freely" "$(overlay)" 0
 sleep 300; shot 08-youtube-5min; check "YouTube prompt at 5 min" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
@@ -47,6 +51,7 @@ adb shell input keyevent BACK; sleep 2
 open com.android.chrome; sleep 5; shot 09-chrome; check "Chrome opens freely" "$(overlay)" 0
 sleep 299; shot 10-chrome-5min; check "Chrome prompt at 5 min" "$(overlay | sed 's/[1-9][0-9]*/yes/')" yes
 adb shell input keyevent BACK; sleep 2
+fi
 open $ME; sleep 3; shot 11-home-dark
 adb shell am force-stop com.instagram.android
 adb shell cmd uimode night no; sleep 3; shot 12-home-light

@@ -93,7 +93,7 @@ final class Prompt {
 
         final long end = SystemClock.elapsedRealtime() + WAIT_SECONDS * 1000L;
         ring.end = end;
-        show(root);
+        show(root, false); // cover the feed at once
         handler.post(new Runnable() {
             public void run() {
                 long left = end - SystemClock.elapsedRealtime();
@@ -203,7 +203,7 @@ final class Prompt {
         lp.bottomMargin = ui.dp(36);
         lp.topMargin = ui.dp(48);
         root.addView(sv, lp);
-        show(root);
+        show(root, true);
         sv.setTranslationY(ui.dp(60));
         sv.animate().translationY(0).setDuration(260).start();
     }
@@ -214,7 +214,7 @@ final class Prompt {
         };
     }
 
-    private void show(View v) {
+    private void show(View v, boolean fade) {
         removeNow();
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(-1, -1,
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
@@ -236,7 +236,7 @@ final class Prompt {
         } catch (Exception ignored) {
             // Before Android 11 the flags above are enough.
         }
-        v.setAlpha(0);
+        if (fade) v.setAlpha(0);
         wm.addView(v, lp);
         shown = v;
         v.animate().alpha(1).setDuration(160).start();

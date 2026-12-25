@@ -31,7 +31,6 @@ public final class MainActivity extends Activity {
         store = Store.get(this);
         page = ui.box(true);
         ScrollView sv = new ScrollView(this);
-        sv.setClipToPadding(false);
         sv.addView(page);
         fitBars(sv);
         setContentView(sv);
