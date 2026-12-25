@@ -1,0 +1,42 @@
+name: Build and test on an emulator
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'dist/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange libandroid-23-java
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Build
+        env:
+          ANDROID_JAR: /usr/share/java/com.android.android-23.jar
+        run: |
+          ./build.sh
+          for a in "com.instagram.android Instagram" "com.facebook.katana Facebook" "com.amazon.kindle Kindle" "com.google.android.youtube YouTube" "com.android.chrome Chrome"; do test/stub.sh $a; done
+      - name: Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: bash -c "set -o pipefail; test/device.sh 2>&1 | tee out/device.log"
+      - name: Publish screenshots
+        if: always()
+        run: |
+          mkdir -p out/shots && cp out/device.log out/shots/ || true
+          cd out/shots && git init -q -b ci-screens && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-screens

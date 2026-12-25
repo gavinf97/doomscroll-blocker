@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ease Off</string>
+    <string name="service_description">Notices when one of your chosen apps is on screen, then shows a pause or a reminder to get off. It cannot read what is on your screen, and it has no internet access.</string>
+</resources>
